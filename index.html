@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AntiGravity - Binaural Beats</title>
+    <meta name="description" content="바이노럴 비트 기반의 브레인웨이브 사운드 애플리케이션">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- 배경 파티클 효과 -->
+    <div class="particles" id="particles"></div>
+
+    <!-- 메인 컨테이너 -->
+    <main class="main-container">
+        <!-- 헤더 -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">◈</span>
+                <h1>AntiGravity</h1>
+            </div>
+            <p class="subtitle">Binaural Beats Generator</p>
+        </header>
+
+        <!-- 비주얼라이저 섹션 -->
+        <section class="visualizer-section">
+            <div class="visualizer-container">
+                <canvas id="visualizer"></canvas>
+                <div class="glow-effect"></div>
+            </div>
+
+            <!-- 주파수 정보 표시 -->
+            <div class="frequency-info">
+                <div class="info-item">
+                    <span class="info-label">Beat Frequency</span>
+                    <span class="info-value" id="beatFreqValue">10 Hz</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Mode</span>
+                    <span class="info-value" id="modeValue">Alpha</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Status</span>
+                    <span class="info-value status-ready" id="statusText">Ready</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 컨트롤 섹션 -->
+        <section class="controls-section">
+            <!-- 브레인웨이브 모드 선택 -->
+            <div class="control-group">
+                <label class="control-label">Brainwave Mode</label>
+                <div class="brainwave-buttons">
+                    <button class="brainwave-btn active" data-mode="alpha" data-beat="10">
+                        <span class="bw-name">Alpha</span>
+                        <span class="bw-desc">안정 · 편안함</span>
+                    </button>
+                    <button class="brainwave-btn" data-mode="beta" data-beat="16">
+                        <span class="bw-name">Beta</span>
+                        <span class="bw-desc">집중 · 활동</span>
+                    </button>
+                    <button class="brainwave-btn" data-mode="theta" data-beat="6">
+                        <span class="bw-name">Theta</span>
+                        <span class="bw-desc">명상 · 창의</span>
+                    </button>
+                    <button class="brainwave-btn" data-mode="delta" data-beat="2">
+                        <span class="bw-name">Delta</span>
+                        <span class="bw-desc">휴식 · 수면</span>
+                    </button>
+                </div>
+                <p class="brainwave-notice">집중과 휴식을 돕기 위한 보조 사운드입니다</p>
+            </div>
+
+            <!-- 볼륨 슬라이더 -->
+            <div class="control-group">
+                <label class="control-label">Volume</label>
+                <div class="slider-container">
+                    <input type="range" id="volumeSlider" min="0" max="100" value="10" class="slider">
+                    <span class="slider-value" id="volumeValue">10%</span>
+                </div>
+            </div>
+
+            <!-- 사운드 ON/OFF 토글 -->
+            <div class="control-group">
+                <label class="control-label">Sound</label>
+                <div class="toggle-container">
+                    <button class="sound-toggle" id="soundToggle">
+                        <span class="toggle-icon" id="toggleIcon">🔇</span>
+                        <span class="toggle-text" id="toggleText">Sound OFF</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 재생 버튼 -->
+        <div class="play-section">
+            <button class="play-btn" id="playBtn">
+                <span class="play-icon" id="playIcon">▶</span>
+                <span class="play-text" id="playText">Start Visualization</span>
+            </button>
+        </div>
+
+        <!-- 푸터 -->
+        <footer class="footer">
+            <p>Powered by Web Audio API · Binaural Beats Technology</p>
+        </footer>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
